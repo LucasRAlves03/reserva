@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucas Destinos | Dados para a reserva</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Inter:wght@400;500;600&display=swap');
+
+.ld-dados {
+  --verde: #00473e;
+  --verde-escuro: #00352e;
+  --dourado: #c59847;
+  --dourado-claro: #f8f1e4;
+  --tinta: #1d2624;
+  --cinza: #5f6b68;
+  --borda: #dfe6e4;
+  --branco: #ffffff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--tinta);
+  line-height: 1.5;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2px;
+  -webkit-font-smoothing: antialiased;
+}
+.ld-dados *, .ld-dados *::before, .ld-dados *::after { box-sizing: border-box; }
+
+.ld-dados .ld-card {
+  padding: 30px 24px 26px;
+  border: 1px solid var(--borda);
+  border-top: 3px solid var(--dourado);
+  border-radius: 18px;
+  background: var(--branco);
+}
+.ld-dados .ld-titulo {
+  margin: 0 0 6px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(24px, 5.5vw, 30px);
+  line-height: 1.2;
+  text-align: center;
+  color: var(--verde);
+}
+.ld-dados .ld-titulo em { color: var(--dourado); }
+.ld-dados .ld-sub { margin: 0 auto 22px; max-width: 520px; font-size: 15px; text-align: center; color: var(--cinza); }
+
+.ld-dados .ld-viajante {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 12px;
+  margin: 0 0 14px;
+  padding: 18px 16px 6px;
+  border-radius: 14px;
+  background: var(--dourado-claro);
+}
+.ld-dados .ld-viajante-titulo {
+  display: block;
+  grid-column: 1 / -1;
+  margin-bottom: 10px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 19px;
+  color: var(--verde);
+}
+.ld-dados .ld-campo { margin-bottom: 12px; }
+.ld-dados .ld-v1 .ld-duas { grid-column: 1 / -1; }
+.ld-dados .ld-duas { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.ld-dados .ld-label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--cinza);
+}
+.ld-dados .ld-label span { color: var(--dourado); }
+.ld-dados input[type="text"],
+.ld-dados input[type="tel"],
+.ld-dados input[type="date"] {
+  display: block;
+  width: 100%;
+  height: 50px;
+  padding: 0 14px;
+  border: 1.5px solid var(--borda);
+  border-radius: 10px;
+  background: var(--branco);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 16px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.ld-dados input:focus { outline: none; border-color: var(--verde); box-shadow: 0 0 0 3px rgba(0,71,62,.12); }
+
+/* Adicionar viajante: se a plataforma remover o checkbox, os campos ficam visíveis */
+.ld-dados .ld-toggle { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.ld-dados .ld-toggle ~ .ld-extra { display: none; }
+.ld-dados .ld-toggle:checked ~ .ld-extra { display: block; }
+.ld-dados .ld-add {
+  display: none;
+  margin: 0 0 14px;
+  padding: 13px 14px;
+  border: 1.5px dashed var(--verde);
+  border-radius: 12px;
+  background: var(--branco);
+  color: var(--verde);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+.ld-dados .ld-toggle ~ .ld-add { display: block; }
+.ld-dados .ld-toggle:checked ~ .ld-add { display: none; }
+.ld-dados .ld-add:hover { background: var(--dourado-claro); }
+.ld-dados .ld-toggle:focus-visible ~ .ld-add { outline: 2px solid var(--dourado); outline-offset: 2px; }
+
+.ld-dados .ld-enviar {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  width: 100%;
+  min-height: 54px;
+  margin-top: 8px;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--verde);
+  color: var(--branco);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+.ld-dados .ld-enviar:hover { background: var(--verde-escuro); }
+.ld-dados .ld-seguro { margin: 10px 0 0; text-align: center; font-size: 12px; color: var(--cinza); }
+.ld-dados input[type="text"].ld-hp { display: none; }
+
+.ld-dados .ld-enviar:disabled { opacity: .7; cursor: default; }
+.ld-dados .ld-erro { margin: 12px 0 0; padding: 10px 14px; border-radius: 10px; background: #fdf1e7; color: #8a4b00; font-size: 14px; text-align: center; }
+.ld-dados .ld-ok { padding: 24px 8px 12px; text-align: center; animation: ld-entra .45s ease-out; }
+.ld-dados .ld-ok-icone { width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 50%; background: var(--verde); color: var(--branco); font-size: 30px; font-weight: 700; line-height: 64px; }
+.ld-dados .ld-ok-assina { margin: 4px 0 0; font-family: 'Playfair Display', Georgia, serif; font-style: italic; color: var(--dourado); font-size: 18px; }
+.ld-dados .ld-grupo { margin: 22px auto 0; max-width: 460px; padding: 18px 16px; border-radius: 14px; background: var(--dourado-claro); }
+.ld-dados .ld-grupo p { margin: 0 0 12px; font-size: 15px; color: var(--tinta); }
+.ld-dados .ld-grupo a { display: inline-block; padding: 12px 22px; border-radius: 12px; background: #25d366; color: #ffffff; font-size: 15px; font-weight: 600; text-decoration: none; }
+.ld-dados .ld-grupo a:hover { background: #1ebe5b; }
+@keyframes ld-entra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ld-dados .ld-ok { animation: none; } }
+
+@media (max-width: 700px) {
+  .ld-dados .ld-viajante { display: block; }
+}
+@media (max-width: 480px) {
+  .ld-dados .ld-card { padding: 26px 16px 22px; }
+  .ld-dados .ld-viajante { padding: 16px 12px 4px; }
+  .ld-dados .ld-duas { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body style="margin:0;background:transparent">
+<div class="ld-dados">
+  <div class="ld-card">
+    <h2 class="ld-titulo">Dados para a <em>reserva</em></h2>
+    <p class="ld-sub">Preencha exatamente como está no documento de cada viajante.</p>
+
+    <form id="ld-form">
+      <div class="ld-viajante ld-v1">
+        <span class="ld-viajante-titulo">Viajante 1</span>
+        <div class="ld-campo">
+          <label class="ld-label" for="v1-nome">Nome completo <span>*</span></label>
+          <input type="text" id="v1-nome" name="Viajante 1 - Nome completo" required minlength="5" autocomplete="name">
+        </div>
+        <div class="ld-campo">
+          <label class="ld-label" for="v1-tel">Telefone / WhatsApp <span>*</span></label>
+          <input type="tel" id="v1-tel" name="Viajante 1 - Telefone" required inputmode="tel" autocomplete="tel" placeholder="(79) 99999-9999" pattern="[0-9\(\)\+ \.\-]{10,20}" title="Telefone com DDD">
+        </div>
+        <div class="ld-duas">
+          <div class="ld-campo">
+            <label class="ld-label" for="v1-cpf">CPF <span>*</span></label>
+            <input type="text" id="v1-cpf" name="Viajante 1 - CPF" required inputmode="numeric" placeholder="000.000.000-00" pattern="[0-9]{3}\.?[0-9]{3}\.?[0-9]{3}-?[0-9]{2}" title="CPF com 11 números">
+          </div>
+          <div class="ld-campo">
+            <label class="ld-label" for="v1-nasc">Data de nascimento <span>*</span></label>
+            <input type="date" id="v1-nasc" name="Viajante 1 - Data de nascimento" required>
+          </div>
+        </div>
+      </div>
+
+<input type="checkbox" id="ld-add-2" class="ld-toggle">
+<label for="ld-add-2" class="ld-add">+ Adicionar outro viajante</label>
+<div class="ld-extra">
+      <div class="ld-viajante">
+        <span class="ld-viajante-titulo">Viajante 2</span>
+        <div class="ld-campo">
+          <label class="ld-label" for="v2-nome">Nome completo</label>
+          <input type="text" id="v2-nome" name="Viajante 2 - Nome completo" autocomplete="off">
+        </div>
+        <div class="ld-duas">
+          <div class="ld-campo">
+            <label class="ld-label" for="v2-cpf">CPF</label>
+            <input type="text" id="v2-cpf" name="Viajante 2 - CPF" inputmode="numeric" placeholder="000.000.000-00" pattern="[0-9]{3}\.?[0-9]{3}\.?[0-9]{3}-?[0-9]{2}" title="CPF com 11 números">
+          </div>
+          <div class="ld-campo">
+            <label class="ld-label" for="v2-nasc">Data de nascimento</label>
+            <input type="date" id="v2-nasc" name="Viajante 2 - Data de nascimento">
+          </div>
+        </div>
+      </div>
+<input type="checkbox" id="ld-add-3" class="ld-toggle">
+<label for="ld-add-3" class="ld-add">+ Adicionar outro viajante</label>
+<div class="ld-extra">
+      <div class="ld-viajante">
+        <span class="ld-viajante-titulo">Viajante 3</span>
+        <div class="ld-campo">
+          <label class="ld-label" for="v3-nome">Nome completo</label>
+          <input type="text" id="v3-nome" name="Viajante 3 - Nome completo" autocomplete="off">
+        </div>
+        <div class="ld-duas">
+          <div class="ld-campo">
+            <label class="ld-label" for="v3-cpf">CPF</label>
+            <input type="text" id="v3-cpf" name="Viajante 3 - CPF" inputmode="numeric" placeholder="000.000.000-00" pattern="[0-9]{3}\.?[0-9]{3}\.?[0-9]{3}-?[0-9]{2}" title="CPF com 11 números">
+          </div>
+          <div class="ld-campo">
+            <label class="ld-label" for="v3-nasc">Data de nascimento</label>
+            <input type="date" id="v3-nasc" name="Viajante 3 - Data de nascimento">
+          </div>
+        </div>
+      </div>
+<input type="checkbox" id="ld-add-4" class="ld-toggle">
+<label for="ld-add-4" class="ld-add">+ Adicionar outro viajante</label>
+<div class="ld-extra">
+      <div class="ld-viajante">
+        <span class="ld-viajante-titulo">Viajante 4</span>
+        <div class="ld-campo">
+          <label class="ld-label" for="v4-nome">Nome completo</label>
+          <input type="text" id="v4-nome" name="Viajante 4 - Nome completo" autocomplete="off">
+        </div>
+        <div class="ld-duas">
+          <div class="ld-campo">
+            <label class="ld-label" for="v4-cpf">CPF</label>
+            <input type="text" id="v4-cpf" name="Viajante 4 - CPF" inputmode="numeric" placeholder="000.000.000-00" pattern="[0-9]{3}\.?[0-9]{3}\.?[0-9]{3}-?[0-9]{2}" title="CPF com 11 números">
+          </div>
+          <div class="ld-campo">
+            <label class="ld-label" for="v4-nasc">Data de nascimento</label>
+            <input type="date" id="v4-nasc" name="Viajante 4 - Data de nascimento">
+          </div>
+        </div>
+      </div>
+</div>
+</div>
+</div>
+
+      <button type="submit" class="ld-enviar" id="ld-btn">Enviar dados</button>
+      <p class="ld-erro" id="ld-erro" hidden></p>
+      <p class="ld-seguro">🔒 Seus dados vão direto para a Lucas Destinos e são usados só na reserva.</p>
+    </form>
+
+    <div class="ld-ok" id="ld-ok" hidden>
+      <div class="ld-ok-icone">✓</div>
+      <h2 class="ld-titulo">Dados <em>enviados!</em></h2>
+      <p class="ld-sub">Recebemos tudo certinho. Em breve entraremos em contato para seguir com a sua reserva.</p>
+      <p class="ld-ok-assina">Lucas Destinos</p>
+      <div class="ld-grupo">
+        <p>Quer receber oportunidades de viagem de verdade, validadas antes de chegar até você? Entre no grupo da Lucas Destinos no WhatsApp.</p>
+        <a href="https://chat.whatsapp.com/JgsBhUaA4z76V8f7D7zpK4" target="_blank" rel="noopener">Entrar no grupo</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var form = document.getElementById('ld-form');
+  var btn = document.getElementById('ld-btn');
+  var erro = document.getElementById('ld-erro');
+  var ok = document.getElementById('ld-ok');
+  var titulo = document.querySelector('.ld-card > .ld-titulo');
+  var sub = document.querySelector('.ld-card > .ld-sub');
+
+  function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+  function visivel(id) { var el = document.getElementById(id); return !!(el && el.offsetParent !== null); }
+  // Link da criação: vem no endereço do formulário ou, se não vier, da página onde ele está.
+  var ENDERECO = 'https://script.google.com/macros/s/AKfycbw5HHOCmztBFXXXu88hvVGR7UoyeVjbFB9DMT4uXk04TrxRvfQdYnT_vOEQSznJDzO01Q/exec';
+  function linkDaPagina() {
+    var l = '';
+    try { l = new URLSearchParams(location.search).get('link') || ''; } catch (e) {}
+    if (l) return l;
+    var r = document.referrer || '';
+    return r.indexOf(location.origin) === 0 ? '' : r;
+  }
+  function dataBR(iso) { var p = (iso || '').split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : iso; }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    erro.hidden = true;
+    if (!form.reportValidity()) return;
+    var viajantes = [];
+    for (var n = 1; n <= 4; n++) {
+      if (n > 1 && !visivel('v' + n + '-nome')) continue;
+      var v = { nome: val('v' + n + '-nome'), cpf: val('v' + n + '-cpf'), nascimento: dataBR(val('v' + n + '-nasc')) };
+      if (v.nome || v.cpf || v.nascimento) viajantes.push(v);
+    }
+    btn.disabled = true;
+    btn.textContent = 'Enviando…';
+    var dados = { viajantes: viajantes, telefone: val('v1-tel'), link: linkDaPagina() };
+    fetch(ENDERECO, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(dados) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res || !res.ok) throw new Error('falhou');
+        form.hidden = true;
+        if (titulo) titulo.hidden = true;
+        if (sub) sub.hidden = true;
+        ok.hidden = false;
+      })
+      .catch(function () {
+        btn.disabled = false;
+        btn.textContent = 'Enviar dados';
+        erro.textContent = 'Não conseguimos enviar agora. Tente de novo em instantes ou chame no WhatsApp (79) 98132-4261.';
+        erro.hidden = false;
+      });
+  });
+})();
+</script>
+</body>
+</html>
